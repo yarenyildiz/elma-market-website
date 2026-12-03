@@ -79,14 +79,22 @@ function initHeroSlider() {
 function initHeroVideo() {
   const video = $("#hero-video");
   const toggle = $("#hero-video-toggle");
+  const saveData = navigator.connection?.saveData === true;
+  let loaded = false;
 
-  video.defaultPlaybackRate = config.heroPlaybackRate;
-  video.playbackRate = config.heroPlaybackRate;
+  const load = () => {
+    if (loaded) return;
+    loaded = true;
+    video.src = video.dataset.src;
+    video.defaultPlaybackRate = config.heroPlaybackRate;
+    video.playbackRate = config.heroPlaybackRate;
+  };
 
   const setPaused = (paused) => {
     if (paused) {
       video.pause();
     } else {
+      load();
       video.play().catch(() => {});
     }
     toggle.classList.toggle("is-paused", paused);
@@ -94,7 +102,18 @@ function initHeroVideo() {
   };
 
   toggle.addEventListener("click", () => setPaused(!video.paused));
-  if (prefersReducedMotion) setPaused(true);
+
+  if (prefersReducedMotion || saveData) {
+    setPaused(true);
+    return;
+  }
+
+  const start = () => setPaused(false);
+  if (document.readyState === "complete") {
+    start();
+  } else {
+    window.addEventListener("load", start, { once: true });
+  }
 }
 
 function initTabs() {
