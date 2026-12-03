@@ -55,6 +55,8 @@ Until the release, the website shows the app in a *coming soon* state: store but
 ├── kvkk.html                   # Personal data protection notice
 ├── cerez-politikasi.html       # Cookie policy
 ├── gizlilik-politikasi.html    # Privacy policy
+├── robots.txt                  # Crawler rules
+├── sitemap.xml                 # Sitemap for search engines
 ├── assets
 │   ├── css
 │   │   └── main.css            # Design tokens, base styles, components, breakpoints

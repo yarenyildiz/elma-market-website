@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elma-market.com/sitemap.xml
