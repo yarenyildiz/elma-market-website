@@ -13,10 +13,12 @@
   <meta property="og:description" content="2013'ten beri Hatay'da; taze, güvenilir ve her zaman yakınınızda.">
   <meta property="og:image" content="assets/img/hero-poster.jpg">
 
-  <link rel="icon" type="image/png" href="assets/img/brand/logo-mark.png">
+  <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
+  <link rel="preload" href="assets/img/hero-poster.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
   <link rel="stylesheet" href="assets/css/main.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="assets/js/main.js" defer></script>
@@ -39,7 +41,7 @@
   <header class="site-header" id="site-header">
     <div class="container site-header__inner">
       <a class="brand-logo" href="#" aria-label="Elma Market ana sayfa">
-        <img src="assets/img/brand/logo-horizontal.png" alt="Elma Market" width="1590" height="210">
+        <img src="assets/img/brand/logo-horizontal.webp" alt="Elma Market" width="640" height="85">
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Ana menü">
@@ -65,9 +67,7 @@
   <main>
     <section class="hero" aria-label="Öne çıkanlar">
       <div class="hero__media" aria-hidden="true">
-        <video class="hero__video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
-          <source src="assets/video/hero.mp4" type="video/mp4">
-        </video>
+        <video class="hero__video" id="hero-video" muted loop playsinline preload="none" poster="assets/img/hero-poster.webp" data-src="assets/video/hero.mp4"></video>
         <div class="hero__overlay"></div>
       </div>
 
@@ -146,7 +146,7 @@
       <div class="container about__grid">
         <figure class="about__media reveal-wipe">
           <div class="about__frame">
-            <img src="assets/img/illustrations/belen-store.svg" alt="Elma Market Belen Sarımazı şubesinin animasyonlu çizimi" width="800" height="450">
+            <img src="assets/img/illustrations/belen-store.svg" alt="Elma Market Belen Sarımazı şubesinin animasyonlu çizimi" width="800" height="450" loading="lazy">
           </div>
           <figcaption class="about__location">
             <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#map-pin"></use></svg>
@@ -239,7 +239,7 @@
         <div class="reveal">
           <div class="express__brand">
             <span class="express__logo">
-              <img src="assets/img/brand/logo-mark.png" alt="" width="600" height="685">
+              <img src="assets/img/brand/logo-mark.webp" alt="" width="120" height="137" loading="lazy">
               elma<b>express</b>
             </span>
             <span class="status-badge">Çok Yakında</span>
@@ -538,7 +538,7 @@
   <footer class="site-footer">
     <div class="container site-footer__grid">
       <div>
-        <img class="site-footer__logo" src="assets/img/brand/logo-horizontal-light.png" alt="Elma Market" width="1590" height="210">
+        <img class="site-footer__logo" src="assets/img/brand/logo-horizontal-light.webp" alt="Elma Market" width="640" height="85" loading="lazy">
         <p>2013'ten beri Hatay'da; taze, güvenilir ve her zaman yakınınızda.</p>
         <div class="social-links">
           <a href="#" aria-label="Instagram">IG</a>
@@ -548,20 +548,20 @@
         </div>
       </div>
       <nav class="site-footer__links" aria-label="Kurumsal">
-        <h4>Kurumsal</h4>
+        <h2 class="site-footer__heading">Kurumsal</h2>
         <a href="#hakkimizda">Hakkımızda</a>
         <a href="#magazalarimiz">Mağazalarımız</a>
         <a href="#surdurulebilirlik">Sürdürülebilirlik</a>
         <a href="#basin">Haberler</a>
       </nav>
       <nav class="site-footer__links" aria-label="Elma Express">
-        <h4>Elma Express</h4>
+        <h2 class="site-footer__heading">Elma Express</h2>
         <a href="#" data-store="ios">App Store</a>
         <a href="#" data-store="android">Google Play</a>
         <a href="#elma-express">Uygulama Hakkında</a>
       </nav>
       <nav class="site-footer__links" aria-label="Yasal">
-        <h4>Yasal</h4>
+        <h2 class="site-footer__heading">Yasal</h2>
         <a href="#">KVKK Aydınlatma Metni</a>
         <a href="#">Çerez Politikası</a>
         <a href="#">Gizlilik Politikası</a>
