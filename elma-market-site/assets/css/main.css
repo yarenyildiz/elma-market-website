@@ -389,14 +389,23 @@ p {
 
 .hero__dots {
   position: absolute;
-  bottom: 26px;
+  bottom: 14px;
   left: 50%;
   display: flex;
-  gap: 10px;
+  gap: 4px;
   transform: translateX(-50%);
 }
 
 .hero__dots button {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 32px;
+  padding-inline: 4px;
+}
+
+.hero__dots button::before {
+  content: "";
   width: 10px;
   height: 10px;
   background: rgba(255, 255, 255, .5);
@@ -404,7 +413,7 @@ p {
   transition: width .3s, background-color .3s;
 }
 
-.hero__dots button.is-active {
+.hero__dots button.is-active::before {
   width: 32px;
   background: #fff;
 }
@@ -1528,7 +1537,7 @@ p {
   color: #8D8D95;
 }
 
-.site-footer h4 {
+.site-footer__heading {
   margin-bottom: 14px;
   font-size: 1rem;
   color: #fff;
@@ -1571,7 +1580,7 @@ p {
   margin-top: 44px;
   padding-block: 22px;
   font-size: .85rem;
-  color: #77777F;
+  color: #A3A3AB;
   border-top: 1px solid #26262A;
 }
 
