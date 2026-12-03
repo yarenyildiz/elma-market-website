@@ -121,9 +121,6 @@
     <circle cx="12" cy="8" r="5"/>
     <path d="M20 21a8 8 0 0 0-16 0"/>
   </symbol>
-  <symbol id="pause" viewBox="0 0 24 24">
-    <path d="M9 5v14M15 5v14"/>
-  </symbol>
   <symbol id="play" viewBox="0 0 24 24">
     <path d="M7 4l13 8-13 8z"/>
   </symbol>

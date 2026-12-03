@@ -19,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261203">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=20261203" defer></script>
 </head>
 <body>
   <div class="topbar">
@@ -47,14 +47,14 @@
       <nav class="site-nav" id="site-nav" aria-label="Ana menü">
         <a href="#hakkimizda">Hakkımızda</a>
         <a href="#magazalarimiz">Mağazalarımız</a>
-        <a class="site-nav__highlight" href="#elma-express">Elma Express</a>
+        <a class="site-nav__highlight" href="#elma-gelsin">Elma Gelsin</a>
         <a href="#surdurulebilirlik">Sürdürülebilirlik</a>
         <a href="#basin">Haberler</a>
         <a href="#kariyer">Kariyer</a>
         <a href="#iletisim">İletişim</a>
       </nav>
 
-      <a class="btn btn--primary site-header__cta" href="#elma-express">Uygulamayı İndir</a>
+      <a class="btn btn--primary site-header__cta" href="#elma-gelsin">Uygulamayı İndir</a>
 
       <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="site-nav">
         <span></span>
@@ -86,10 +86,10 @@
         <article class="hero__slide">
           <div class="container">
             <div class="hero__content">
-              <span class="eyebrow eyebrow--light">Çok Yakında · Elma Express</span>
+              <span class="eyebrow eyebrow--light">Çok Yakında · Elma Gelsin</span>
               <h2 class="hero__title">Market alışverişi artık <br>cebinizde.</h2>
-              <p class="hero__text">Elma Express uygulamasını indirin, siparişiniz kapınıza gelsin.</p>
-              <a class="btn btn--light" href="#elma-express">Uygulamayı Keşfet</a>
+              <p class="hero__text">Elma Gelsin uygulamasını indirin, siparişiniz kapınıza gelsin.</p>
+              <a class="btn btn--light" href="#elma-gelsin">Uygulamayı Keşfet</a>
             </div>
           </div>
         </article>
@@ -109,11 +109,6 @@
       <button class="hero__arrow hero__arrow--prev" id="hero-prev" type="button" aria-label="Önceki slayt">‹</button>
       <button class="hero__arrow hero__arrow--next" id="hero-next" type="button" aria-label="Sonraki slayt">›</button>
       <div class="hero__dots" id="hero-dots"></div>
-
-      <button class="hero__video-toggle" id="hero-video-toggle" type="button" aria-label="Arka plan videosunu durdur">
-        <svg class="icon icon-pause" aria-hidden="true"><use href="assets/img/icons.svg#pause"></use></svg>
-        <svg class="icon icon-play" aria-hidden="true"><use href="assets/img/icons.svg#play"></use></svg>
-      </button>
     </section>
 
     <section class="stats section--soft" aria-labelledby="stats-title">
@@ -198,7 +193,7 @@
       </div>
     </section>
 
-    <section class="section section--soft channels" id="magazalarimiz">
+    <section class="section section--soft channels" id="kanallarimiz">
       <div class="container">
         <div class="section-heading section-heading--center">
           <span class="eyebrow">Markalarımız</span>
@@ -211,16 +206,16 @@
             </div>
             <h3>Elma Market</h3>
             <p>Karağaç, Arsuz ve Belen şubelerimizde geniş ürün çeşidi ve taze reyonlar.</p>
-            <a class="link-arrow" href="#iletisim">Mağazalarımız →</a>
+            <a class="link-arrow" href="#magazalarimiz">Mağazalarımız →</a>
           </article>
           <article class="channel-card channel-card--featured reveal">
             <span class="channel-card__badge">Çok Yakında</span>
             <div class="channel-card__icon channel-card__icon--green">
               <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#truck"></use></svg>
             </div>
-            <h3>Elma Express</h3>
+            <h3>Elma Gelsin</h3>
             <p>Mobil uygulamamızdan sipariş verin, kısa sürede kapınıza gelsin.</p>
-            <a class="link-arrow" href="#elma-express">Uygulamayı İncele →</a>
+            <a class="link-arrow" href="#elma-gelsin">Uygulamayı İncele →</a>
           </article>
           <article class="channel-card reveal">
             <div class="channel-card__icon channel-card__icon--amber">
@@ -228,24 +223,77 @@
             </div>
             <h3>Elma Kart</h3>
             <p>Her alışverişte puan kazanın, size özel kampanyalardan yararlanın.</p>
-            <a class="link-arrow" href="#elma-express">Detaylı Bilgi →</a>
+            <a class="link-arrow" href="#elma-gelsin">Detaylı Bilgi →</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section express" id="elma-express">
-      <div class="container express__grid">
+    <section class="section stores" id="magazalarimiz">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Mağazalarımız</span>
+          <h2 class="section-title">Size En Yakın Elma Market</h2>
+        </div>
+        <div class="stores__grid">
+          <ul class="stores__list">
+          <li class="store-card is-active" data-store-card data-map-src="https://www.google.com/maps?q=ELMA+MARKET+Karaa%C4%9Fa%C3%A7+%C5%9Eube&amp;ll=36.5794456,36.1396142&amp;z=16&amp;output=embed" data-directions="https://www.google.com/maps/dir/?api=1&amp;destination=36.5794456,36.1396142">
+            <button class="store-card__select" type="button" aria-pressed="true" aria-controls="store-map">
+              <span class="store-card__name">Karağaç Şubesi</span>
+              <span class="store-card__address"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#map-pin"></use></svg>Konarlı Mah., Hacı Bektaş-ı Veli Cad. No:36-B, 31290 Arsuz/Hatay</span>
+            </button>
+            <div class="store-card__meta">
+              <a href="tel:+905302203949"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#phone"></use></svg>0530 220 39 49</a>
+              <span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#clock"></use></svg>Her gün 08:00 – 22:00</span>
+            </div>
+            <a class="store-card__directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.5794456,36.1396142" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#navigation"></use></svg>Yol tarifi al</a>
+          </li>
+          <li class="store-card" data-store-card data-map-src="https://www.google.com/maps?q=ELMA+MARKET+Arsuz+%C5%9Eube&amp;ll=36.4216905,35.9052071&amp;z=16&amp;output=embed" data-directions="https://www.google.com/maps/dir/?api=1&amp;destination=36.4216905,35.9052071">
+            <button class="store-card__select" type="button" aria-pressed="false" aria-controls="store-map">
+              <span class="store-card__name">Arsuz Şubesi</span>
+              <span class="store-card__address"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#map-pin"></use></svg>Gözcüler, Cumhuriyet Cad., 31225 Arsuz/Hatay</span>
+            </button>
+            <div class="store-card__meta">
+              <a href="tel:+905326913680"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#phone"></use></svg>0532 691 36 80</a>
+              <span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#clock"></use></svg>Her gün 08:00 – 22:00</span>
+            </div>
+            <a class="store-card__directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.4216905,35.9052071" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#navigation"></use></svg>Yol tarifi al</a>
+          </li>
+          <li class="store-card" data-store-card data-map-src="https://www.google.com/maps?q=ELMA+MANAV+MARKET+-+SARIMAZI+%C5%9EUBE&amp;ll=36.5339479,36.1467747&amp;z=16&amp;output=embed" data-directions="https://www.google.com/maps/dir/?api=1&amp;destination=36.5339479,36.1467747">
+            <button class="store-card__select" type="button" aria-pressed="false" aria-controls="store-map">
+              <span class="store-card__name">Belen Sarımazı Şubesi</span>
+              <span class="store-card__address"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#map-pin"></use></svg>Fatih, Sokullu Mehmet Paşa Cad. No:81, 31350 Belen/Hatay</span>
+            </button>
+            <div class="store-card__meta">
+              <a href="tel:+905015402531"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#phone"></use></svg>0501 540 25 31</a>
+              <span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#clock"></use></svg>Her gün 08:00 – 22:00</span>
+            </div>
+            <a class="store-card__directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.5339479,36.1467747" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#navigation"></use></svg>Yol tarifi al</a>
+          </li>
+          </ul>
+          <div class="map stores__map reveal">
+            <iframe id="store-map" title="Elma Market şube haritası" src="https://www.google.com/maps?q=ELMA+MARKET+Karaa%C4%9Fa%C3%A7+%C5%9Eube&amp;ll=36.5794456,36.1396142&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <a class="map__directions" id="store-map-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.5794456,36.1396142" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#navigation"></use></svg>
+              Yol tarifi al
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gelsin" id="elma-gelsin">
+      <div class="container gelsin__grid">
         <div class="reveal">
-          <div class="express__brand">
-            <span class="express__logo">
+          <div class="gelsin__brand">
+            <span class="gelsin__logo">
               <img src="assets/img/brand/logo-mark.webp" alt="" width="120" height="137" loading="lazy">
-              elma<b>express</b>
+              elma<b>gelsin</b>
             </span>
             <span class="status-badge">Çok Yakında</span>
           </div>
-          <h2 class="express__title">Market alışverişi <br>birkaç dokunuşla.</h2>
-          <p>Elma Express uygulamasıyla binlerce ürünü inceleyin, sepetinizi oluşturun ve siparişinizi kapınıza getirelim.</p>
+          <h2 class="gelsin__title">Market alışverişi <br>birkaç dokunuşla.</h2>
+          <p>Elma Gelsin uygulamasıyla binlerce ürünü inceleyin, sepetinizi oluşturun ve siparişinizi kapınıza getirelim.</p>
 
           <ul class="feature-list">
             <li>
@@ -277,13 +325,13 @@
             </a>
           </div>
 
-          <p class="express__note">
+          <p class="gelsin__note">
             <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#info"></use></svg>
-            Elma Express çok yakında App Store ve Google Play'de. Siparişler yalnızca uygulama üzerinden alınacaktır.
+            Elma Gelsin çok yakında App Store ve Google Play'de. Siparişler yalnızca uygulama üzerinden alınacaktır.
           </p>
         </div>
 
-        <div class="device-showcase reveal" aria-label="Elma Express uygulama ekranları">
+        <div class="device-showcase reveal" aria-label="Elma Gelsin uygulama ekranları">
           <div class="device device--left" data-app-preview>
             <div class="device__screen">
               <div class="app-bar">Kategoriler</div>
@@ -304,7 +352,7 @@
           <div class="device device--center" data-app-preview>
             <div class="device__screen">
               <div class="app-header">
-                <div class="app-header__brand">elma<b>express</b></div>
+                <div class="app-header__brand">elma<b>gelsin</b></div>
                 <div class="app-header__address">
                   <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#map-pin"></use></svg>
                   Ev · 15-20 dk
@@ -495,7 +543,7 @@
             <h2>Elma Market ailesine katılın</h2>
             <p>Kasiyerlikten reyon görevliliğine, kuryelikten mağaza yönetimine kadar birçok pozisyonda yeni arkadaşlar arıyoruz.</p>
           </div>
-          <a class="btn btn--light" href="mailto:kariyer@elmamarket.com.tr">Başvuru Yap</a>
+          <button class="btn btn--light" type="button" data-open-application>Başvuru Yap</button>
         </div>
       </div>
     </section>
@@ -512,7 +560,7 @@
             </li>
             <li>
               <span class="contact-list__icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#store"></use></svg></span>
-              <div><strong>Şubelerimiz</strong>Karağaç · Arsuz · Belen</div>
+              <div><strong>Şubelerimiz</strong><a href="#magazalarimiz">Karağaç · Arsuz · Belen</a></div>
             </li>
             <li>
               <span class="contact-list__icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#phone"></use></svg></span>
@@ -554,17 +602,17 @@
         <a href="#surdurulebilirlik">Sürdürülebilirlik</a>
         <a href="#basin">Haberler</a>
       </nav>
-      <nav class="site-footer__links" aria-label="Elma Express">
-        <h2 class="site-footer__heading">Elma Express</h2>
+      <nav class="site-footer__links" aria-label="Elma Gelsin">
+        <h2 class="site-footer__heading">Elma Gelsin</h2>
         <a href="#" data-store="ios">App Store</a>
         <a href="#" data-store="android">Google Play</a>
-        <a href="#elma-express">Uygulama Hakkında</a>
+        <a href="#elma-gelsin">Uygulama Hakkında</a>
       </nav>
       <nav class="site-footer__links" aria-label="Yasal">
         <h2 class="site-footer__heading">Yasal</h2>
-        <a href="#">KVKK Aydınlatma Metni</a>
-        <a href="#">Çerez Politikası</a>
-        <a href="#">Gizlilik Politikası</a>
+        <a href="kvkk.html">KVKK Aydınlatma Metni</a>
+        <a href="cerez-politikasi.html">Çerez Politikası</a>
+        <a href="gizlilik-politikasi.html">Gizlilik Politikası</a>
       </nav>
     </div>
     <div class="container">
@@ -576,11 +624,93 @@
     <div class="modal__dialog">
       <button class="modal__close" type="button" aria-label="Kapat">×</button>
       <div class="modal__icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#smartphone"></use></svg></div>
-      <h3 id="app-modal-title">Elma Express çok yakında!</h3>
+      <h3 id="app-modal-title">Elma Gelsin çok yakında!</h3>
       <p>Uygulamamız çok yakında App Store ve Google Play'de olacak. Siparişlerinizi uygulama üzerinden verebileceksiniz.</p>
       <div class="store-links store-links--center">
         <a class="store-link" href="#" data-store="ios"><span><small>Çok yakında</small>App Store</span></a>
         <a class="store-link" href="#" data-store="android"><span><small>Çok yakında</small>Google Play</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="application-modal" role="dialog" aria-modal="true" aria-labelledby="application-title" hidden>
+    <div class="modal__dialog application">
+      <button class="modal__close" type="button" aria-label="Kapat">×</button>
+
+      <div class="application__view" data-application-form-view>
+        <h3 id="application-title">İş Başvurusu</h3>
+        <p class="application__intro">Bilgilerinizi ve özgeçmişinizi gönderin; size en kısa sürede dönüş yapalım.</p>
+
+        <form class="application__form" id="application-form" action="https://formsubmit.co/elma.manav@hotmail.com" method="POST" enctype="multipart/form-data" novalidate>
+          <input type="hidden" name="_subject" value="Yeni iş başvurusu – Elma Market">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="" data-application-next>
+          <input class="application__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="apply-name">Ad Soyad</label>
+              <input id="apply-name" name="Ad Soyad" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="apply-phone">Telefon</label>
+              <input id="apply-phone" name="Telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="05XX XXX XX XX" required>
+            </div>
+            <div class="field field--full">
+              <label for="apply-email">E-posta</label>
+              <input id="apply-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="apply-branch">Şube</label>
+              <select id="apply-branch" name="Şube" required>
+                <option value="">Seçiniz</option>
+                <option>Karağaç</option>
+                <option>Arsuz</option>
+                <option>Belen Sarımazı</option>
+                <option>Fark etmez</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="apply-position">Pozisyon</label>
+              <select id="apply-position" name="Pozisyon" required>
+                <option value="">Seçiniz</option>
+                <option>Kasiyer</option>
+                <option>Reyon Görevlisi</option>
+                <option>Şarküteri / Kasap</option>
+                <option>Manav</option>
+                <option>Depo Görevlisi</option>
+                <option>Kurye</option>
+                <option>Mağaza Yönetimi</option>
+                <option>Diğer</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="apply-message">Kendinizden kısaca bahsedin <span class="field__optional">(isteğe bağlı)</span></label>
+              <textarea id="apply-message" name="Mesaj" rows="3"></textarea>
+            </div>
+            <div class="field field--full">
+              <label for="apply-cv">Özgeçmiş (CV)</label>
+              <input id="apply-cv" name="attachment" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required>
+              <span class="field__hint">PDF, Word veya fotoğraf · en fazla 5 MB</span>
+            </div>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" name="KVKK Onayı" value="Onaylandı" required>
+            <span><a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum. Kişisel verilerimin işe alım süreci kapsamında işlenmesini, saklanmasını ve bu amaçla yurt dışındaki hizmet sağlayıcılara aktarılmasını kabul ediyorum.</span>
+          </label>
+
+          <p class="application__error" role="alert" hidden></p>
+          <button class="btn btn--primary application__submit" type="submit">Başvuruyu Gönder</button>
+        </form>
+      </div>
+
+      <div class="application__view application__success" data-application-success-view hidden>
+        <div class="modal__icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sprout"></use></svg></div>
+        <h3>Başvurunuz alındı</h3>
+        <p>Teşekkür ederiz. Başvurunuzu inceleyip en kısa sürede sizinle iletişime geçeceğiz.</p>
+        <button class="btn btn--primary" type="button" data-close-application>Tamam</button>
       </div>
     </div>
   </div>

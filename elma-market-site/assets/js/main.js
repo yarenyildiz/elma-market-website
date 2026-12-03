@@ -1,8 +1,8 @@
 const config = {
   appReleased: false,
   appStoreUrls: {
-    ios: "https://apps.apple.com/tr/app/elma-express/idXXXXXXXXX",
-    android: "https://play.google.com/store/apps/details?id=com.elmamarket.express",
+    ios: "https://apps.apple.com/tr/app/elma-gelsin/idXXXXXXXXX",
+    android: "https://play.google.com/store/apps/details?id=com.elmamarket.gelsin",
   },
   slideInterval: 6000,
   counterDuration: 1600,
@@ -45,6 +45,7 @@ function initHeader() {
 function initHeroSlider() {
   const slides = $$(".hero__slide");
   const dotsContainer = $("#hero-dots");
+  if (!slides.length || !dotsContainer) return;
   let current = 0;
   let timer;
 
@@ -78,37 +79,16 @@ function initHeroSlider() {
 
 function initHeroVideo() {
   const video = $("#hero-video");
-  const toggle = $("#hero-video-toggle");
   const saveData = navigator.connection?.saveData === true;
-  let loaded = false;
 
-  const load = () => {
-    if (loaded) return;
-    loaded = true;
+  if (!video || prefersReducedMotion || saveData) return;
+
+  const start = () => {
     video.src = video.dataset.src;
     video.defaultPlaybackRate = config.heroPlaybackRate;
     video.playbackRate = config.heroPlaybackRate;
+    video.play().catch(() => {});
   };
-
-  const setPaused = (paused) => {
-    if (paused) {
-      video.pause();
-    } else {
-      load();
-      video.play().catch(() => {});
-    }
-    toggle.classList.toggle("is-paused", paused);
-    toggle.setAttribute("aria-label", paused ? "Arka plan videosunu oynat" : "Arka plan videosunu durdur");
-  };
-
-  toggle.addEventListener("click", () => setPaused(!video.paused));
-
-  if (prefersReducedMotion || saveData) {
-    setPaused(true);
-    return;
-  }
-
-  const start = () => setPaused(false);
   if (document.readyState === "complete") {
     start();
   } else {
@@ -217,6 +197,8 @@ function initAppLinks() {
     link.addEventListener("click", (event) => event.preventDefault());
   });
 
+  if (!modal) return;
+
   $$("[data-app-preview]").forEach((device) => {
     device.addEventListener("click", () => {
       if (!config.appReleased) {
@@ -247,6 +229,7 @@ function initAppLinks() {
 
 function initLightbox() {
   const lightbox = $("#lightbox");
+  if (!lightbox) return;
   const image = $(".lightbox__image", lightbox);
   const videoContainer = $(".lightbox__video", lightbox);
   const title = $(".lightbox__title", lightbox);
@@ -314,6 +297,128 @@ function initLightbox() {
   });
 }
 
+function initStoreLocator() {
+  const cards = $$("[data-store-card]");
+  const map = $("#store-map");
+  const directions = $("#store-map-directions");
+  if (!cards.length || !map) return;
+
+  const select = (card) => {
+    cards.forEach((item) => {
+      const active = item === card;
+      item.classList.toggle("is-active", active);
+      $(".store-card__select", item).setAttribute("aria-pressed", String(active));
+    });
+    map.src = card.dataset.mapSrc;
+    directions.href = card.dataset.directions;
+    if (window.matchMedia("(max-width: 960px)").matches) {
+      map.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+    }
+  };
+
+  cards.forEach((card) => {
+    $(".store-card__select", card).addEventListener("click", () => select(card));
+  });
+}
+
+function initApplicationForm() {
+  const modal = $("#application-modal");
+  const form = $("#application-form");
+  if (!modal || !form) return;
+
+  const formView = $("[data-application-form-view]", modal);
+  const successView = $("[data-application-success-view]", modal);
+  const errorBox = $(".application__error", form);
+  const submitButton = $(".application__submit", form);
+  const maxFileSize = 5 * 1024 * 1024;
+  const allowedExtensions = ["pdf", "doc", "docx", "jpg", "jpeg", "png"];
+
+  const open = (view = "form") => {
+    formView.hidden = view !== "form";
+    successView.hidden = view !== "success";
+    modal.hidden = false;
+    lockScroll(true);
+    const focusTarget = view === "form" ? $("#apply-name", form) : $("[data-close-application]", successView);
+    focusTarget?.focus();
+  };
+
+  const close = () => {
+    modal.hidden = true;
+    lockScroll(false);
+  };
+
+  const showError = (message) => {
+    errorBox.textContent = message;
+    errorBox.hidden = !message;
+  };
+
+  const validate = () => {
+    $$(".is-invalid", form).forEach((item) => item.classList.remove("is-invalid"));
+    const invalid = $$("[required]", form).filter((input) => !input.checkValidity());
+    invalid.forEach((input) => input.closest(".field, .consent")?.classList.add("is-invalid"));
+
+    if (invalid.length) {
+      const consentMissing = invalid.some((input) => input.type === "checkbox");
+      return consentMissing && invalid.length === 1
+        ? "Devam etmek için onay kutusunu işaretleyin."
+        : "Lütfen işaretli alanları eksiksiz doldurun.";
+    }
+
+    const file = $("#apply-cv", form).files[0];
+    const extension = file.name.split(".").pop().toLowerCase();
+    if (!allowedExtensions.includes(extension)) {
+      $("#apply-cv", form).closest(".field").classList.add("is-invalid");
+      return "Özgeçmiş PDF, Word veya fotoğraf formatında olmalı.";
+    }
+    if (file.size > maxFileSize) {
+      $("#apply-cv", form).closest(".field").classList.add("is-invalid");
+      return "Özgeçmiş dosyası en fazla 5 MB olabilir.";
+    }
+    return "";
+  };
+
+  $("[data-application-next]", form).value = `${window.location.origin}${window.location.pathname}?basvuru=alindi#kariyer`;
+
+  $$("[data-open-application]").forEach((button) => button.addEventListener("click", () => open("form")));
+  $(".modal__close", modal).addEventListener("click", close);
+  $("[data-close-application]", modal).addEventListener("click", close);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.hidden) close();
+  });
+
+  form.addEventListener("input", (event) => {
+    event.target.closest(".field, .consent")?.classList.remove("is-invalid");
+  });
+
+  form.addEventListener("submit", (event) => {
+    const error = validate();
+    if (error) {
+      event.preventDefault();
+      showError(error);
+      return;
+    }
+    if (form.action.includes("BASVURU_EPOSTASI")) {
+      event.preventDefault();
+      showError("Başvuru formu henüz aktif değil. Lütfen daha sonra tekrar deneyin.");
+      return;
+    }
+    showError("");
+    submitButton.disabled = true;
+    submitButton.textContent = "Gönderiliyor…";
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("basvuru") === "alindi") {
+    open("success");
+    params.delete("basvuru");
+    const query = params.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
+  }
+}
+
 function initFooterYear() {
   $("#current-year").textContent = new Date().getFullYear();
 }
@@ -325,4 +430,6 @@ initTabs();
 initRevealOnScroll();
 initAppLinks();
 initLightbox();
+initStoreLocator();
+initApplicationForm();
 initFooterYear();
