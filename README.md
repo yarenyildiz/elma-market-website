@@ -51,27 +51,27 @@ Until the release, the website shows the app in a *coming soon* state: store but
 
 ```
 .
-├── README.md
-└── elma-market-site
-    ├── index.html
-    ├── kvkk.html                   # Personal data protection notice
-    ├── cerez-politikasi.html       # Cookie policy
-    ├── gizlilik-politikasi.html    # Privacy policy
-    ├── robots.txt                  # Crawler rules
-    ├── sitemap.xml                 # Sitemap for search engines
-    └── assets
-        ├── css
-        │   └── main.css            # Design tokens, base styles, components, breakpoints
-        ├── js
-        │   └── main.js             # Feature initialisers, loaded with defer
-        ├── img
-        │   ├── brand/              # Logo variants (horizontal, light, mark)
-        │   ├── illustrations/      # Animated SVG store scene
-        │   ├── press/              # Press coverage photos
-        │   ├── icons.svg           # SVG icon sprite
-        │   └── hero-poster.jpg     # Video poster frame
-        └── video
-            └── hero.mp4            # 720p H.264, audio stripped
+├── index.html
+├── kvkk.html                   # Personal data protection notice
+├── cerez-politikasi.html       # Cookie policy
+├── gizlilik-politikasi.html    # Privacy policy
+├── yorum.html                  # Branch picker for Google reviews (QR target)
+├── robots.txt                  # Crawler rules
+├── sitemap.xml                 # Sitemap for search engines
+├── assets
+│   ├── css
+│   │   └── main.css            # Design tokens, base styles, components, breakpoints
+│   ├── js
+│   │   └── main.js             # Feature initialisers, loaded with defer
+│   ├── img
+│   │   ├── brand/              # Logo variants (horizontal, light, mark)
+│   │   ├── illustrations/      # Animated SVG store scene
+│   │   ├── press/              # Press coverage photos
+│   │   ├── icons.svg           # SVG icon sprite
+│   │   └── hero-poster.jpg     # Video poster frame
+│   └── video
+│       └── hero.mp4            # 720p H.264, audio stripped
+└── README.md
 ```
 
 ## Getting started
