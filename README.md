@@ -60,9 +60,11 @@ Until the release, the website shows the app in a *coming soon* state: store but
 ├── sitemap.xml                 # Sitemap for search engines
 ├── assets
 │   ├── css
-│   │   └── main.css            # Design tokens, base styles, components, breakpoints
+│   │   ├── main.css            # Design tokens, base styles, components, breakpoints
+│   │   └── chat.css            # Site assistant chat window
 │   ├── js
-│   │   └── main.js             # Feature initialisers, loaded with defer
+│   │   ├── main.js             # Feature initialisers, loaded with defer
+│   │   └── chat.js             # Site assistant chat window
 │   ├── img
 │   │   ├── brand/              # Logo variants (horizontal, light, mark)
 │   │   ├── illustrations/      # Animated SVG store scene
@@ -71,6 +73,10 @@ Until the release, the website shows the app in a *coming soon* state: store but
 │   │   └── hero-poster.jpg     # Video poster frame
 │   └── video
 │       └── hero.mp4            # 720p H.264, audio stripped
+├── worker
+│   └── index.js                # Worker: serves assets, answers /api/chat via Gemini API
+├── wrangler.jsonc              # Worker config (assets, rate limit, model)
+├── .assetsignore               # Files excluded from the public assets
 └── README.md
 ```
 
@@ -128,7 +134,20 @@ Brand colours, radii, shadows and spacing are defined as custom properties in th
 
 ## Deployment
 
-The site is deployed as static assets on Cloudflare Workers. To publish a new version, upload the project files (`index.html` and the `assets` folder) through **Workers & Pages → New deployment** in the Cloudflare dashboard. The same files can be served from any static host such as GitHub Pages or Netlify.
+The site runs on Cloudflare Workers: static assets plus a small Worker (`worker/index.js`) that answers the site assistant at `/api/chat` using the Gemini API. Deploy with:
+
+```bash
+npx wrangler login
+npx wrangler deploy
+```
+
+The Gemini key is stored as a Worker secret and never in the code:
+
+```bash
+npx wrangler secret put GEMINI_API_KEY
+```
+
+The model is set by `GEMINI_MODEL` in `wrangler.jsonc`, with fallbacks in the Worker when a model is overloaded. Requests are rate limited per IP (8 per minute).
 
 ## Browser support
 
